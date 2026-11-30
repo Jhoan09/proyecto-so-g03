@@ -303,7 +303,7 @@ El código publicado por el docente en el campus virtual, 48 horas antes del cie
 Para registrar y verificar el código se utilizaron los siguientes comandos:
 
 ```bash
-echo "XX00-AB12" > codigo_sprint1.txt && cat codigo_sprint1.txt && date
+echo "YD03-KZLS" > codigo_sprint1.txt && cat codigo_sprint1.txt && date
 ```
 
 Se verificó la existencia del archivo en ambas máquinas virtuales:
