@@ -224,17 +224,23 @@ y
 ping -c 4 192.168.56.102
 ```
 
+![Ping en la terminal de ambas VMs](capturas-vm/ping_ambasVMs.png)
+
+*Figura 19. Visualización de ping en ambos sentidos.*
+
+---
+
 ### 3.4. Evidencias gráficas
 
 ![ip a en las dos VMs](capturas-vm/ip%20a.png)
 
-*Figura 16. Salida del comando `ip a` en ambas máquinas virtuales. Se identifican las interfaces de red y las direcciones IP asignadas a los adaptadores NAT y Host-Only.*
+*Figura 20. Salida del comando `ip a` en ambas máquinas virtuales. Se identifican las interfaces de red y las direcciones IP asignadas a los adaptadores NAT y Host-Only.*
 
 **Descripción de la evidencia:** La captura permite verificar el direccionamiento IP de las dos máquinas virtuales y distinguir las interfaces destinadas al acceso a internet y a la comunicación interna.
 
 ![Ping de la gráfica a la consola y de la consola a la gráfica](capturas-vm/ping.png)
 
-*Figura 17. Pruebas de conectividad mediante `ping` en ambos sentidos: desde `g03-grafica` hacia `g03-consola` y desde `g03-consola` hacia `g03-grafica`.*
+*Figura 21. Pruebas de conectividad mediante `ping` en ambos sentidos: desde `g03-grafica` hacia `g03-consola` y desde `g03-consola` hacia `g03-grafica`.*
 
 **Descripción de la evidencia:** Se comprueba la comunicación bidireccional entre las máquinas virtuales mediante el envío y la recepción de paquetes ICMP, verificando que ambas pueden comunicarse a través de la red Host-Only.
 
@@ -266,7 +272,7 @@ ssh g03@192.168.56.101
 
 ![Sesión SSH abierta, con el prompt de la consola](capturas-vm/ssh_abierta.png)
 
-*Figura 18. Sesión SSH establecida desde `g03-grafica` hacia `g03-consola`, mostrando el acceso remoto y el prompt del usuario de Ubuntu Server.*
+*Figura 22. Sesión SSH establecida desde `g03-grafica` hacia `g03-consola`, mostrando el acceso remoto y el prompt del usuario de Ubuntu Server.*
 
 **Descripción de la evidencia:** Se demuestra que la máquina gráfica puede acceder remotamente a la máquina de consola mediante SSH, utilizando la conectividad proporcionada por el adaptador Host-Only.
 
@@ -282,7 +288,7 @@ Las instantáneas se registraron con el nombre `instalacion-limpia` y se realiza
 
 ![Pestaña de instantáneas de g03-grafica](capturas-vm/instantanea_grafica.png)
 
-*Figura 19. Instantánea `instalacion-limpia` registrada para la máquina virtual `g03-grafica`.*
+*Figura 23. Instantánea `instalacion-limpia` registrada para la máquina virtual `g03-grafica`.*
 
 **Descripción de la evidencia:** Se verifica la existencia de la instantánea que permite conservar el estado inicial de Fedora Workstation 45.
 
@@ -290,7 +296,7 @@ Las instantáneas se registraron con el nombre `instalacion-limpia` y se realiza
 
 ![Pestaña de instantáneas de g03-consola](capturas-vm/instantanea_consola.png)
 
-*Figura 20. Instantánea `instalacion-limpia` registrada para la máquina virtual `g03-consola`.*
+*Figura 24. Instantánea `instalacion-limpia` registrada para la máquina virtual `g03-consola`.*
 
 **Descripción de la evidencia:** Se comprueba que Ubuntu Server cuenta con una instantánea de su estado inicial, permitiendo recuperar la máquina virtual en caso de errores durante los siguientes sprints.
 
@@ -307,7 +313,7 @@ echo "YD03-KZLS" > codigo_sprint1.txt && cat codigo_sprint1.txt && date
 ```
 ![Visualización de código guardado en ambas máquinas virtuales](capturas-vm/codigo_ambasVMs.png)
 
-*Figura 21. Código guardado en ambas máquinas virtuales.*
+*Figura 25. Código guardado en ambas máquinas virtuales.*
 
 
 ---
