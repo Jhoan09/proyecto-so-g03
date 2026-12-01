@@ -305,14 +305,10 @@ Para registrar y verificar el código se utilizaron los siguientes comandos:
 ```bash
 echo "YD03-KZLS" > codigo_sprint1.txt && cat codigo_sprint1.txt && date
 ```
+![Visualización de código guardado en ambas máquinas virtuales](capturas-vm/codigo_ambasVMs.png)
 
-Se verificó la existencia del archivo en ambas máquinas virtuales:
+*Figura 21. Código guardado en ambas máquinas virtuales.*
 
-```bash
-ls -l ~/codigo_sprint1.txt
-```
-
-**Ubicación requerida:** `/home/usuario/codigo_sprint1.txt`.
 
 ---
 
