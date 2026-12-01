@@ -206,27 +206,16 @@ Las direcciones IP se verificaron mediante el comando `ip a`, identificando las 
 
 | Máquina virtual | Interfaz NAT | IP NAT | Interfaz Host-Only | IP Host-Only |
 |:---|:---|:---|:---|:---|
-| `g03-grafica` | enp0s3 | 10.0.0.15/24 | enp0s8 | 192.168.56.102/24 |
-| `g03-consola` | enp0s3 | 10.0.0.15/24 | enp0s8 | 192.168.56.101/24 |
-
+| `g03-grafica` | enp0s3 | 10.0.2.15/24 | enp0s8 | 192.168.56.102/24 |
+| `g03-consola` | enp0s3 | 10.0.2.15/24 | enp0s8 | 192.168.56.101/24 |
 
 ### 3.3. Comandos de verificación
 
 ```bash
 ip a
+ping -c 4 192.168.56.101 && date
+ping -c 4 192.168.56.102 && date
 ```
-
-Para comprobar la conectividad entre las máquinas virtuales se ejecutó:
-
-```bash
-ping -c 4 192.168.56.101
-y
-ping -c 4 192.168.56.102
-```
-
-![Ping en la terminal de ambas VMs](capturas-vm/ping_ambasVMs.png)
-
-*Figura 19. Visualización de ping en ambos sentidos.*
 
 ---
 
@@ -234,15 +223,15 @@ ping -c 4 192.168.56.102
 
 ![ip a en las dos VMs](capturas-vm/ip%20a.png)
 
-*Figura 20. Salida del comando `ip a` en ambas máquinas virtuales. Se identifican las interfaces de red y las direcciones IP asignadas a los adaptadores NAT y Host-Only.*
+*Figura 19. Salida del comando `ip a` en ambas máquinas virtuales. Se identifican las interfaces de red y las direcciones IP asignadas a los adaptadores NAT y Host-Only.*
 
 **Descripción de la evidencia:** La captura permite verificar el direccionamiento IP de las dos máquinas virtuales y distinguir las interfaces destinadas al acceso a internet y a la comunicación interna.
 
-![Ping de la gráfica a la consola y de la consola a la gráfica](capturas-vm/ping.png)
+![Ping de la gráfica a la consola y de la consola a la gráfica](capturas-vm/ping_ambasVMs.jpg)
 
-*Figura 21. Pruebas de conectividad mediante `ping` en ambos sentidos: desde `g03-grafica` hacia `g03-consola` y desde `g03-consola` hacia `g03-grafica`.*
+*Figura 20. Pruebas de conectividad mediante `ping` en ambos sentidos junto con `date`: desde `g03-grafica` (`192.168.56.102`) hacia `g03-consola` (`192.168.56.101`) y viceversa.*
 
-**Descripción de la evidencia:** Se comprueba la comunicación bidireccional entre las máquinas virtuales mediante el envío y la recepción de paquetes ICMP, verificando que ambas pueden comunicarse a través de la red Host-Only.
+**Descripción de la evidencia:** Se comprueba la comunicación bidireccional entre las máquinas virtuales mediante el envío y la recepción de paquetes ICMP con `0% packet loss` y marca de tiempo (`date`), verificando que ambas pueden comunicarse a través de la red Host-Only.
 
 ---
 
@@ -272,7 +261,7 @@ ssh g03@192.168.56.101
 
 ![Sesión SSH abierta, con el prompt de la consola](capturas-vm/ssh_abierta.png)
 
-*Figura 22. Sesión SSH establecida desde `g03-grafica` hacia `g03-consola`, mostrando el acceso remoto y el prompt del usuario de Ubuntu Server.*
+*Figura 21. Sesión SSH establecida desde `g03-grafica` hacia `g03-consola`, mostrando el acceso remoto y el prompt del usuario de Ubuntu Server.*
 
 **Descripción de la evidencia:** Se demuestra que la máquina gráfica puede acceder remotamente a la máquina de consola mediante SSH, utilizando la conectividad proporcionada por el adaptador Host-Only.
 
@@ -288,7 +277,7 @@ Las instantáneas se registraron con el nombre `instalacion-limpia` y se realiza
 
 ![Pestaña de instantáneas de g03-grafica](capturas-vm/instantanea_grafica.png)
 
-*Figura 23. Instantánea `instalacion-limpia` registrada para la máquina virtual `g03-grafica`.*
+*Figura 22. Instantánea `instalacion-limpia` registrada para la máquina virtual `g03-grafica`.*
 
 **Descripción de la evidencia:** Se verifica la existencia de la instantánea que permite conservar el estado inicial de Fedora Workstation 45.
 
@@ -296,7 +285,7 @@ Las instantáneas se registraron con el nombre `instalacion-limpia` y se realiza
 
 ![Pestaña de instantáneas de g03-consola](capturas-vm/instantanea_consola.png)
 
-*Figura 24. Instantánea `instalacion-limpia` registrada para la máquina virtual `g03-consola`.*
+*Figura 23. Instantánea `instalacion-limpia` registrada para la máquina virtual `g03-consola`.*
 
 **Descripción de la evidencia:** Se comprueba que Ubuntu Server cuenta con una instantánea de su estado inicial, permitiendo recuperar la máquina virtual en caso de errores durante los siguientes sprints.
 
@@ -311,10 +300,10 @@ Para registrar y verificar el código se utilizaron los siguientes comandos:
 ```bash
 echo "YD03-KZLS" > codigo_sprint1.txt && cat codigo_sprint1.txt && date
 ```
+
 ![Visualización de código guardado en ambas máquinas virtuales](capturas-vm/codigo_ambasVMs.png)
 
-*Figura 25. Código guardado en ambas máquinas virtuales.*
-
+*Figura 24. Código guardado en ambas máquinas virtuales.*
 
 ---
 
@@ -350,7 +339,7 @@ Se documenta la participación de cada integrante en las actividades desarrollad
 | Integrante | Aportes realizados | Commits |
 |:---|:---|:---|
 | **Jhoan Mina** | Me encargue de realizar la pagina junto y el diseño de esta misma basándome en la presentada como ejemplo del profesor y estructurándola adecuadamente con todos los requisitos que pedía el sprint 1 para que mis compañeros pudieran seguirla y guiarse en la elaboración de las MV, junto con otras pequeñas correcciones en la estructura | 22 |
-| **David Campiño** | Realicé la configuración y documentación de la VM gráfica (g07-grafica), la VM de consola (g03-consola) con particionado manual (/ de 5 GB, /var de 10 GB, swap de 1 GB y /home de 1 GB) e instalación de make, rsync, curl, git y wget, la configuración de red (adaptadores NAT y Host-Only, verificación con ip a y ping en ambos sentidos), la conexión SSH desde la VM gráfica hacia la VM de consola, la creación de las instantáneas instalacion-limpia con las VMs apagadas y el registro del código del sprint. | 15 |
+| **David Campiño** | Realicé la configuración y documentación de la VM gráfica (`g03-grafica`), la VM de consola (`g03-consola`) con particionado manual (`/` de 5 GB, `/var` de 10 GB, `swap` de 1 GB y `/home` de 1 GB) e instalación de `make`, `rsync`, `curl`, `git` y `wget`, la configuración de red (adaptadores NAT y Host-Only, verificación con `ip a` y `ping` en ambos sentidos), la conexión SSH desde la VM gráfica hacia la VM de consola, la creación de las instantáneas `instalacion-limpia` con las VMs apagadas y el registro del código del sprint. | 19 |
 | **Howard López** | Me encargué de grabar y subir el video del Sprint 1, además de realizar la verificación final de requisitos en la lista de chequeo, marcando como completados los puntos finalizados y como pendientes los que faltaban. | 5 |
 
 **Importante:** Cada integrante debe contar con al menos dos commits identificables en el historial del repositorio. Se recomienda registrar los identificadores o enlaces de los commits para facilitar su verificación.
@@ -364,7 +353,6 @@ Durante el montaje se deben registrar los inconvenientes técnicos que se presen
 | Error encontrado | Causa probable | Solución implementada | Fuente consultada |
 |:---|:---|:---|:---|
 | Instalación desatendida de Ubuntu Server sin el particionado manual requerido (`/`, `/var`, `swap` y `/home`) | Seguir el flujo desatendido de la guía del docente sin desactivar la instalación desatendida ni elegir el esquema de almacenamiento personalizado (`Custom storage layout`) exigido por el proyecto | Se desactivó la instalación desatendida, se ingresó al particionado manual del disco y se creó el esquema requerido (`/`, `/var`, `swap` y `/home`) con apoyo de Gemini paso a paso para comprender cada configuración y dejar el sistema funcional | Asistencia interactiva con Gemini (sesión de configuración del proyecto, noviembre de 2026) |
-
 
 ---
 
@@ -387,4 +375,3 @@ Durante el montaje se deben registrar los inconvenientes técnicos que se presen
 ---
 
 **Fin del Sprint 1 · Montaje de infraestructura**
-
