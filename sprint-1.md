@@ -227,7 +227,7 @@ ping -c 4 192.168.56.102 && date
 
 **Descripción de la evidencia:** La captura permite verificar el direccionamiento IP de las dos máquinas virtuales y distinguir las interfaces destinadas al acceso a internet y a la comunicación interna.
 
-![Ping de la gráfica a la consola y de la consola a la gráfica](capturas-vm/ping_ambasVMs.jpg)
+![Ping de la gráfica a la consola y de la consola a la gráfica](capturas-vm/ping_ambasVMs.png)
 
 *Figura 20. Pruebas de conectividad mediante `ping` en ambos sentidos junto con `date`: desde `g03-grafica` (`192.168.56.102`) hacia `g03-consola` (`192.168.56.101`) y viceversa.*
 
