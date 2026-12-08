@@ -1,6 +1,6 @@
 #!/bin/bash
 # respaldo_simple.sh
-# Autor: TU NOMBRE
+# Autor: Howard
 # Descripción: copia la carpeta /srv/proyecto a la carpeta de destino.
 # Uso: ./respaldo_simple.sh carpeta_destino
 
