@@ -589,6 +589,10 @@ Lo guardamos en `codigo_sprint2.txt` en el home del usuario principal y lo mostr
 
 Comandos: `echo "YD03-53PN" > codigo_sprint2.txt`, `cat codigo_sprint2.txt` y `date`
 
+![Visualización de código guardado en ambas máquinas virtuales](capturas-vm/codigosprint2.png)
+
+*Figura 26. Código guardado en ambas máquinas virtuales.*
+
 ## Video del sprint (4 minutos)
 
 <!-- Reemplazar ID_DEL_VIDEO por el identificador real del video antes de publicar. -->
