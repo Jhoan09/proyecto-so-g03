@@ -86,7 +86,7 @@ Script con un argumento, validaciones, mensajes claros y código de salida disti
 
 - **Código:** [scripts/script-consola.sh](scripts/script-consola.sh)
 
-**Qué hicimos:** [COMPLETAR: qué hace el script]
+**Qué hicimos:** El script hace una copia de seguridad de la carpeta /srv/proyecto dentro de la carpeta que se le indique como argumento al ejecutarlo. Primero comprueba que se haya dado ese argumento y que la carpeta de destino exista, y si alguna de las dos cosas falla, muestra un mensaje claro y termina con un código de error distinto de cero (1 o 2). Si todo está bien, copia el contenido con cp -r y, si la copia falla, también avisa y termina con el código 3; si sale bien, informa dónde quedó el respaldo y termina con el código 0, que indica éxito.
 
 Comandos: `./script-consola.sh ARGUMENTO` (un caso que funciona), `./script-consola.sh` con un argumento inválido (un caso que falla), `echo $?` y `date`
 
@@ -151,5 +151,3 @@ Comandos: `echo "CÓDIGO" > codigo_sprint2.txt`, `cat codigo_sprint2.txt` y `dat
 ## Errores encontrados y fuentes consultadas
 
 | Error | Causa probable | Solución | Fuente (título, enlace y fecha de consulta) |
-|---|---|---|---|
-| [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR] |
