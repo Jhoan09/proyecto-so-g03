@@ -380,10 +380,17 @@ Comandos: `echo "CÓDIGO" > codigo_sprint2.txt`, `cat codigo_sprint2.txt` y `dat
 ## Lo que hizo cada integrante en este sprint
 
 | Integrante | Qué hizo | Commits |
+<<<<<<< HEAD
 |---|---|---|
 | Jhoan Mina | [COMPLETAR] | [COMPLETAR] |
 | David Campiño | [COMPLETAR] | [COMPLETAR] |
 | Howard López | [COMPLETAR] | [COMPLETAR] |
+=======
+| :--- | :--- | :--- |
+| Jhoan Mina | Me encargue de realizar el apartado de la pagina en forma de guía para que mis compañeros pudieran seguirla y adjuntar cada una de las imágenes que se requieren para cada proceso en este sprint, además me encargue de organizarnos en cuento a la parte del video y la de verificación de los requisitos para que cada uno tuviera su tiempo para decir lo que se realizo y mantener los limites de tiempo y me encargue de subir el video. | [COMPLETAR] |
+| David Campiño | Configuración y documentación de los puntos 1 a 4 en `g03-consola` (creación de usuarios y grupo `proyecto`, permisos en `/srv/proyecto`, reglas `sudo`, `chmod` y `chown`, activación del firewall `ufw`, generación de llaves SSH y actualización del sistema) y actualización de la página del Sprint 2. | [COMPLETAR] |
+| Howard López | [COMPLETAR: scripts, procesos y Docker] | [COMPLETAR] |
+>>>>>>> b5dd7f6 (Revise Jhoan Mina's contributions in sprint-2.md)
 
 ## Errores encontrados y fuentes consultadas
 
