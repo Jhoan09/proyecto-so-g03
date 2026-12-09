@@ -1,28 +1,45 @@
 #!/bin/bash
-# respaldo_simple.sh
-# Autor: Howard
-# Descripción: copia la carpeta /srv/proyecto a la carpeta de destino.
-# Uso: ./respaldo_simple.sh carpeta_destino
+# script-grafico.sh
+# Autor: Howard López
+# Descripción: organiza los archivos de una carpeta en subcarpetas según su extensión.
+# Uso: ./script-grafico.sh [carpeta]
 
-# Validación 1: debe recibir un argumento
-if [ $# -ne 1 ]; then
-    echo "Error: falta la carpeta de destino."
-    echo "Uso: $0 carpeta_destino"
+CARPETA="${1:-$(xdg-user-dir DOWNLOAD 2>/dev/null || echo "$HOME/Descargas")}"
+TOTAL=0
+
+mover_archivo() {
+    local archivo="$1"
+    local nombre
+    local ext
+
+    nombre=$(basename "$archivo")
+
+    if [[ "$nombre" == *.* && "${nombre##*.}" != "$nombre" ]]; then
+        ext="${nombre##*.}"
+        ext="${ext,,}"
+    else
+        ext="sin_extension"
+    fi
+
+    mkdir -p "$CARPETA/$ext"
+    mv -n "$archivo" "$CARPETA/$ext/"
+    echo "  $nombre -> $ext/"
+}
+
+if [ ! -d "$CARPETA" ]; then
+    echo "Error: la carpeta '$CARPETA' no existe."
     exit 1
 fi
 
-# Validación 2: el destino debe existir
-if [ ! -d "$1" ]; then
-    echo "Error: la carpeta '$1' no existe."
-    exit 2
-fi
+echo "Ordenando: $CARPETA"
+echo "------------------------------------"
 
-# Copiar y comprobar si salió bien
-cp -r /srv/proyecto "$1"
-if [ $? -ne 0 ]; then
-    echo "Error: no se pudo hacer la copia."
-    exit 3
-fi
+for archivo in "$CARPETA"/*; do
+    if [ -f "$archivo" ]; then
+        mover_archivo "$archivo"
+        TOTAL=$((TOTAL + 1))
+    fi
+done
 
-echo "Respaldo listo en $1/proyecto"
-exit 0
+echo "------------------------------------"
+echo "Listo: $TOTAL archivo(s) organizados."
