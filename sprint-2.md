@@ -223,9 +223,9 @@ sudo cp ~/proyecto-so-g03/scripts/script-consola.sh /tmp/ && sudo chmod 755 /tmp
 
 ![Preparación, validación de sintaxis y permisos de script-consola.sh](capturas-vm/s2-10-script-consola-previa.png)
 
-*Figura 16. Terminal de `g03-consola`: asignación de `chmod +x` a los scripts, verificación de sintaxis (`sintaxis OK`) y copia de `script-consola.sh` a `/tmp/` con permisos `755`.*
+*Figura 17. Terminal de `g03-consola`: asignación de `chmod +x` a los scripts, verificación de sintaxis (`sintaxis OK`) y copia de `script-consola.sh` a `/tmp/` con permisos `755`.*
 
-**Significado de la Figura 16:** Se comprueba que el script no tiene errores de sintaxis antes de ejecutarse y se habilita en `/tmp/` con permisos `755` para que el usuario `jhoan` pueda ejecutarlo sin depender de la carpeta personal de `g03`.
+**Significado de la Figura 17:** Se comprueba que el script no tiene errores de sintaxis antes de ejecutarse y se habilita en `/tmp/` con permisos `755` para que el usuario `jhoan` pueda ejecutarlo sin depender de la carpeta personal de `g03`.
 
 ---
 
@@ -237,9 +237,9 @@ sudo -u jhoan /tmp/script-consola.sh /tmp/respaldos; echo "Codigo de salida: $?"
 
 ![Caso que funciona, con su código de salida](capturas-vm/s2-11-script-consola-ok.png)
 
-*Figura 17. Ejecución exitosa de `script-consola.sh` con `jhoan` respaldando `/srv/proyecto` en `/tmp/respaldos/proyecto_20261209_183123`, `Codigo de salida: 0` y `date` (`mié 09 dic 2026 18:31:23 UTC`).*
+*Figura 18. Ejecución exitosa de `script-consola.sh` con `jhoan` respaldando `/srv/proyecto` en `/tmp/respaldos/proyecto_20261209_183123`, `Codigo de salida: 0` y `date` (`mié 09 dic 2026 18:31:23 UTC`).*
 
-**Significado de la Figura 17:** Al recibir un argumento válido y un directorio de destino existente con permisos de lectura sobre `/srv/proyecto`, el script completa la copia de seguridad y termina con `exit 0`.
+**Significado de la Figura 18:** Al recibir un argumento válido y un directorio de destino existente con permisos de lectura sobre `/srv/proyecto`, el script completa la copia de seguridad y termina con `exit 0`.
 
 ---
 
@@ -250,9 +250,9 @@ sudo -u jhoan /tmp/script-consola.sh /carpeta/que/no/existe; echo "Codigo de sal
 
 ![Caso que falla, con su código de salida distinto de cero](capturas-vm/s2-12-script-consola-falla.png)
 
-*Figura 18. Ejecución fallida de `script-consola.sh` con ruta de destino inexistente (`/carpeta/que/no/existe`), mostrando el mensaje de error, `Codigo de salida: 2` y `date` (`mié 09 dic 2026 18:33:15 UTC`).*
+*Figura 19. Ejecución fallida de `script-consola.sh` con ruta de destino inexistente (`/carpeta/que/no/existe`), mostrando el mensaje de error, `Codigo de salida: 2` y `date` (`mié 09 dic 2026 18:33:15 UTC`).*
 
-**Significado de la Figura 18:** La validación condicional (`[ ! -d "$DESTINO" ]`) detecta que el directorio indicado no existe, muestra una explicación clara por salida estándar y finaliza con código de salida `2` (distinto de cero) para reportar el fallo.
+**Significado de la Figura 19:** La validación condicional (`[ ! -d "$DESTINO" ]`) detecta que el directorio indicado no existe, muestra una explicación clara por salida estándar y finaliza con código de salida `2` (distinto de cero) para reportar el fallo.
 
 **Resumen:** El script de consola valida los argumentos y rutas recibidas antes de realizar el respaldo de `/srv/proyecto`, informando claramente el resultado y devolviendo `0` en caso de éxito o un código distinto de cero cuando ocurre un error.
 
@@ -260,17 +260,94 @@ sudo -u jhoan /tmp/script-consola.sh /carpeta/que/no/existe; echo "Codigo de sal
 
 Comandos de procesos y procesos en estado R, S, T y Z.
 
-**Qué hicimos:** [COMPLETAR]
+**Qué hicimos:** En `g03-consola` verificamos la disponibilidad de `pstree` (paquete `psmisc`) y creamos el script `~/zombi.py`. Posteriormente inspeccionamos los procesos activos y su información interna en `/proc` mediante `ps`, `top`, `pstree` y `pgrep`; gestionamos prioridades y señales con `nice`, `renice`, `kill` y `pkill`; y finalmente generamos y observamos procesos en los cuatro estados solicitados (`R`, `S`, `T` y `Z`).
 
-Comandos: `ps`, `top` o `htop`, `pstree`, `pgrep`, `kill`, `pkill`, `nice`, `renice`, lectura de `/proc`, `ps -eo pid,stat,comm`, `python3 zombi.py`, `ps -eo pid,ppid,stat,comm`, `date`
+**Comandos:**
+
+```bash
+sudo apt update -qq && sudo apt install -y psmisc
+printf 'import os,time\nif os.fork()==0: os._exit(0)\ntime.sleep(120)\n' > ~/zombi.py
+ls -l ~/zombi.py && which pstree && date
+```
+
+![Preparación previa: psmisc y zombi.py](capturas-vm/s2-13a-procesos-previa.png)
+
+*Figura 20. Preparación previa en `g03-consola`: verificación del paquete `psmisc` (`/usr/bin/pstree`), creación del script `~/zombi.py` y marca de tiempo con `date` (`mié 09 dic 2026 18:51:08 UTC`).*
+
+**Significado de la Figura 20:** El paquete `psmisc` provee la utilidad `pstree` para visualizar jerarquías de procesos en forma de árbol, mientras que `~/zombi.py` bifurca un proceso hijo mediante `os.fork()` que termina de inmediato (`os._exit(0)`) mientras el proceso padre duerme 120 segundos sin recoger su estado de salida, permitiendo observar más adelante un proceso en estado zombi (`Z`).
+
+---
+
+**Comandos:**
+
+```bash
+ps -u $USER -o pid,ppid,ni,stat,comm
+top -b -n 1 | head -n 8
+pstree -p $$
+pgrep -a bash
+head -n 5 /proc/$$/status
+date
+```
 
 ![ps, top o htop, pstree y pgrep](capturas-vm/s2-13-procesos-consulta.png)
 
+*Figura 21. Inspección de procesos en `g03-consola` mediante `ps`, `top -b -n 1`, `pstree -p`, `pgrep -a`, lectura directa en `/proc/$$/status` y `date` (`mié 09 dic 2026 18:58:32 UTC`).*
+
+**Significado de la Figura 21:**
+* **`ps -u $USER -o pid,ppid,ni,stat,comm`:** Lista los procesos del usuario `g03` mostrando su identificador (`PID`), el identificador de su proceso padre (`PPID`), su valor de prioridad (`NI`), su estado (`STAT`) y el nombre del comando (`COMMAND`).
+* **`top -b -n 1 | head -n 8`:** Ejecuta el monitor del sistema en modo lote de una sola iteración para mostrar el resumen global de tareas (111 totales: 1 en ejecución, 110 durmiendo), uso de CPU y memoria RAM/Swap.
+* **`pstree -p $$`:** Representa gráficamente la jerarquía padre-hijo a partir del intérprete actual (`bash(1368)───pstree(2226)`).
+* **`pgrep -a bash`:** Busca procesos activos cuyo nombre coincida con `bash` y devuelve su `PID` (`1368`) junto con la línea de invocación (`-bash`).
+* **`head -n 5 /proc/$$/status`:** Consulta directamente el sistema de archivos virtual `/proc`, donde el kernel expone en tiempo real el estado interno del proceso (`Name: bash`, `State: S (sleeping)`).
+
+---
+
+**Comandos:**
+
+```bash
+nice -n 10 sleep 300 &
+sleep 400 &
+ps -C sleep -o pid,ni,comm
+renice -n 15 $(pgrep -o sleep)
+ps -C sleep -o pid,ni,comm
+kill $(pgrep -o sleep)
+pkill sleep
+date
+```
+
 ![kill, pkill, nice y renice](capturas-vm/s2-14-procesos-control.png)
+
+*Figura 22. Gestión de prioridades con `nice` (`NI=10`) y `renice` (`NI=15`), y terminación de procesos con `kill` y `pkill` en `g03-consola`, junto con `date` (`mié 09 dic 2026 19:00:42 UTC`).*
+
+**Significado de la Figura 22:**
+* **`nice -n 10 sleep 300 &`:** Inicia un proceso en segundo plano con menor prioridad de planificación (`NI=10`) frente al segundo `sleep 400 &` que arranca con la prioridad estándar (`NI=0`).
+* **`renice -n 15 $(pgrep -o sleep)`:** Modifica en ejecución la prioridad del primer proceso (`PID 2246`), subiendo su valor `NI` de `10` a `15` (menor prioridad de CPU).
+* **`kill $(pgrep -o sleep)`:** Envía la señal de terminación (`SIGTERM`) al proceso identificado por su `PID` (`2246`), finalizándolo de forma controlada (`Terminated`).
+* **`pkill sleep`:** Envía la señal de terminación filtrando directamente por el nombre del ejecutable (`sleep`), cerrando el proceso restante (`PID 2250`).
+
+---
+
+**Comandos:**
+
+```bash
+sleep 300 &
+sleep 301 &
+kill -STOP $(pgrep -n sleep)
+python3 ~/zombi.py &
+python3 -c "while 1:pass" & P=$!; ps -eo pid,ppid,stat,comm | grep -E "PID|python3|sleep"; date; kill -9 $P
+```
 
 ![Procesos en estado R, S, T y Z (el zombi es el hijo de zombi.py)](capturas-vm/s2-15-procesos-estados.png)
 
-**Qué significa:** [COMPLETAR: qué es cada estado y por qué el hijo queda en Z]
+*Figura 23. Observación simultánea de los estados `R`, `S`, `T` y `Z` en `g03-consola` mediante `ps -eo pid,ppid,stat,comm` junto con `date` (`mié 09 dic 2026 19:30:37 UTC`).*
+
+**Significado de la Figura 23:**
+* **Estado `S` (*Interruptible Sleep* — PID `1433` `sleep` y PID `1445` `python3`):** Procesos suspendidos a la espera de que expire su temporizador sin consumir ciclos de CPU.
+* **Estado `T` (*Stopped* — PID `1437` `sleep`):** Proceso cuya ejecución fue detenida mediante la señal `SIGSTOP` (`kill -STOP`), permaneciendo congelado hasta recibir `SIGCONT`.
+* **Estado `Z` (*Zombie / Defunct* — PID `1447` `python3`, hijo de `PPID 1445`):** Proceso hijo creado por `zombi.py` que ya finalizó su ejecución (`os._exit(0)`), pero cuya entrada sigue ocupando una ranura en la tabla de procesos del kernel porque su proceso padre (`1445`) sigue activo sin haber ejecutado `wait()` para leer su código de salida.
+* **Estado `R` (*Running / Runnable* — PID `1455` `python3`):** Proceso ejecutándose activamente en el procesador mediante un bucle de cómputo continuo antes de ser finalizado con `kill -9`.
+
+**Resumen:** Los comandos de inspección, control de prioridad y envío de señales permiten supervisar e intervenir sobre el ciclo de vida de cualquier proceso en Linux, diferenciando en la tabla de procesos los estados de ejecución (`R`), espera (`S`), detención (`T`) y terminación pendiente de recolección por el padre (`Z`).
 
 ## 8. Docker Engine
 
