@@ -595,9 +595,10 @@ Comandos: `echo "YD03-53PN" > codigo_sprint2.txt`, `cat codigo_sprint2.txt` y `d
 
 ## Video del sprint (4 minutos)
 
-<!-- Reemplazar ID_DEL_VIDEO por el identificador real del video antes de publicar. -->
-<iframe width="560" height="315" src="https://youtu.be/O9-899zMvJc" title="Sprint 2" frameborder="0" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/O9-899zMvJc" title="Sprint 2" frameborder="0" allowfullscreen></iframe>
+
 **Enlace del video:** [https://youtu.be/O9-899zMvJc](https://youtu.be/O9-899zMvJc)
+
 ## Lo que hizo cada integrante en este sprint
 
 | Integrante | Qué hizo | Commits |
