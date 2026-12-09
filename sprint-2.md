@@ -355,23 +355,59 @@ Docker instalado con la guía oficial para Ubuntu, con el usuario en el grupo `d
 
 - **Guía oficial usada:** [Docker Engine en Ubuntu](https://docs.docker.com/engine/install/ubuntu/)
 
-**Qué hicimos:** [COMPLETAR]
+**Qué hicimos:** En `g03-consola` configuramos el repositorio oficial de Docker (`download.docker.com`), instalamos `docker-ce`, `docker-ce-cli`, `containerd.io` y los plugins `docker-buildx-plugin` y `docker-compose-plugin`, habilitamos el servicio `docker` y agregamos el usuario `g03` al grupo `docker` (`sudo usermod -aG docker $USER`) para operar contenedores sin `sudo`. Posteriormente verificamos la ejecución de `hello-world`, la versión cliente/servidor (`29.10.1`), el listado de contenedores con `docker ps -a`, la ruta de almacenamiento en `docker info` (`Docker Root Dir: /var/lib/docker`) y el espacio disponible con `df -h /var/lib/docker`.
 
-Comandos: `sudo usermod -aG docker $USER`, cerrar sesión y volver a entrar, `docker ps`, `sudo systemctl enable --now docker`, `docker version`, `docker run hello-world`, `docker info`, `df -h /var/lib/docker`, `date`
+**Comandos:**
+
+```bash
+# Instalación oficial de Docker Engine en Ubuntu
+sudo apt-get update
+sudo apt-get install -y ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+sudo apt-get update
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+# Habilitar servicio y permisos sin sudo
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER
+newgrp docker
+
+# Verificación de ejecución sin sudo
+id -nG
+docker run hello-world
+date
+```
 
 ![docker version y hello-world](capturas-vm/s2-16-docker-hello-world.png)
 
+*Figura 24. Verificación de pertenencia al grupo `docker` (`id -nG`) y ejecución exitosa de `docker run hello-world` sin `sudo` en `g03-consola`, junto con `date` (`mié 09 dic 2026 19:45:42 UTC`).*
+
+**Comandos:**
+
+```bash
+docker version --format 'Client: {{.Client.Version}} | Server: {{.Server.Version}}'
+docker ps -a
+docker info | grep -E "Server Version|Storage Driver|Docker Root Dir"
+df -h /var/lib/docker
+date
+```
+
 ![docker info (Docker Root Dir) y df -h /var/lib/docker](capturas-vm/s2-17-docker-info.png)
 
-**Por qué el grupo docker equivale a ser administrador:** [COMPLETAR con sus palabras]
+*Figura 25. Versión de cliente y servidor (`29.10.1`), contenedores ejecutados sin `sudo` (`docker ps -a`), directorio raíz de datos (`Docker Root Dir: /var/lib/docker`) y espacio disponible en la partición `/var` (`/dev/sda3`) en `g03-consola`, junto con `date` (`mié 09 dic 2026 19:52:19 UTC`).*
 
-**Qué significa:** [COMPLETAR]
+**Por qué el grupo docker equivale a ser administrador:** El demonio de Docker (`dockerd`) se ejecuta con privilegios de `root` y expone su socket Unix de control (`/var/run/docker.sock`) con permisos de lectura y escritura para el grupo `docker`. En consecuencia, cualquier usuario incluido en dicho grupo puede iniciar un contenedor privilegiado montando la raíz del sistema anfitrión (`docker run -v /:/host -it ubuntu`), lo que le permite leer o modificar archivos críticos del sistema operativo (como `/etc/sudoers` o `/etc/shadow`) y escalar a privilegios completos de `root`.
+
+**Qué significa:** Docker Engine quedó instalado y funcionando sin requerir `sudo` para el usuario `g03`, y almacena sus imágenes, capas de contenedores, redes y volúmenes dentro de **`/var/lib/docker`** (`Docker Root Dir`), aprovechando la partición dedicada `/var` de 10 GB (`/dev/sda3`, con 8,5 GB disponibles) configurada durante el particionado manual de `g03-consola`.
 
 ## Código del sprint
 
 Lo guardamos en `codigo_sprint2.txt` en el home del usuario principal y lo mostramos con `cat` y `date` en el video.
 
-Comandos: `echo "CÓDIGO" > codigo_sprint2.txt`, `cat codigo_sprint2.txt` y `date`
+Comandos: `echo "YD03-53PN" > codigo_sprint2.txt`, `cat codigo_sprint2.txt` y `date`
 
 ## Video del sprint (4 minutos)
 
@@ -387,10 +423,16 @@ Comandos: `echo "CÓDIGO" > codigo_sprint2.txt`, `cat codigo_sprint2.txt` y `dat
 | Howard López | [COMPLETAR] | [COMPLETAR] |
 =======
 | :--- | :--- | :--- |
+<<<<<<< HEAD
 | Jhoan Mina | Me encargue de realizar el apartado de la pagina en forma de guía para que mis compañeros pudieran seguirla y adjuntar cada una de las imágenes que se requieren para cada proceso en este sprint, además me encargue de organizarnos en cuento a la parte del video y la de verificación de los requisitos para que cada uno tuviera su tiempo para decir lo que se realizo y mantener los limites de tiempo y me encargue de subir el video. | [COMPLETAR] |
 | David Campiño | Configuración y documentación de los puntos 1 a 4 en `g03-consola` (creación de usuarios y grupo `proyecto`, permisos en `/srv/proyecto`, reglas `sudo`, `chmod` y `chown`, activación del firewall `ufw`, generación de llaves SSH y actualización del sistema) y actualización de la página del Sprint 2. | [COMPLETAR] |
 | Howard López | [COMPLETAR: scripts, procesos y Docker] | [COMPLETAR] |
 >>>>>>> b5dd7f6 (Revise Jhoan Mina's contributions in sprint-2.md)
+=======
+| Jhoan Mina | Me encargue de realizar el apartado de la pagina en forma de guía para que mis compañeros pudieran seguirla y adjuntar cada una de las imágenes que se requieren para cada proceso en este sprint, además me encargue de organizarnos en cuento a la parte del video y la de verificación de los requisitos para que cada uno tuviera su tiempo para decir lo que se realizo y mantener los limites de tiempo y me encargue de subir el video. | 7 |
+| David Campiño | Configuración y documentación de los puntos 1 a 4 en `g03-consola` (creación de usuarios y grupo `proyecto`, permisos en `/srv/proyecto`, reglas `sudo`, `chmod` y `chown`, activación del firewall `ufw`, generación de llaves SSH y actualización del sistema) y actualización de la página del Sprint 2. | 13 |
+| Howard López | [COMPLETAR: scripts, procesos y Docker] | 7 |
+>>>>>>> 38a74b3 (seccion 8 resuelta)
 
 ## Errores encontrados y fuentes consultadas
 
