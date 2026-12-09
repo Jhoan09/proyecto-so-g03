@@ -347,7 +347,7 @@ date
 
 ![Creación del lanzador .desktop con ícono y verificación con date](capturas-vm/s2-09b-creacion-desktop.png)
 
-*Figura 13. Terminal de `g03-grafica`: creación de `~/.local/share/applications/script-grafico-g03.desktop` con ícono `folder-documents`, permisos de ejecución y marca de tiempo con `date` (mié 09 dic 2026 12:50:47 -05).*
+*Figura 13. Terminal de `g03-grafica`: creación de `~/.local/share/applications/script-grafico-g03.desktop` con ícono `folder-documents`, permisos de ejecución y marca de tiempo con `date` (mié 09 dic 2026 13:07:41 -05).*
 
 **Significado de la Figura 13:** El archivo `.desktop` define los metadatos de la aplicación (`Name`, `Icon`, `Exec` y `Terminal=true`) en el directorio estándar de aplicaciones del usuario para que el entorno gráfico GNOME pueda indexarlo y ejecutarlo.
 
@@ -417,7 +417,7 @@ sudo -u jhoan /tmp/script-consola.sh /tmp/respaldos; echo "Codigo de salida: $?"
 
 ![Caso que funciona, con su código de salida](capturas-vm/s2-11-script-consola-ok.png)
 
-*Figura 18. Ejecución exitosa de `script-consola.sh` con `jhoan` respaldando `/srv/proyecto` en `/tmp/respaldos/proyecto_20261209_183123`, `Codigo de salida: 0` y `date` (`mié 09 dic 2026 18:31:23 UTC`).*
+*Figura 18. Ejecución exitosa de `script-consola.sh` con `jhoan` respaldando `/srv/proyecto` en `/tmp/respaldos/proyecto_20261209_183123`, `Codigo de salida: 0` y `date` (`mié 09 dic 2026 13:31:23 UTC`).*
 
 **Significado de la Figura 18:** Al recibir un argumento válido y un directorio de destino existente con permisos de lectura sobre `/srv/proyecto`, el script completa la copia de seguridad y termina con `exit 0`.
 
@@ -430,7 +430,7 @@ sudo -u jhoan /tmp/script-consola.sh /carpeta/que/no/existe; echo "Codigo de sal
 
 ![Caso que falla, con su código de salida distinto de cero](capturas-vm/s2-12-script-consola-falla.png)
 
-*Figura 19. Ejecución fallida de `script-consola.sh` con ruta de destino inexistente (`/carpeta/que/no/existe`), mostrando el mensaje de error, `Codigo de salida: 2` y `date` (`mié 09 dic 2026 18:33:15 UTC`).*
+*Figura 19. Ejecución fallida de `script-consola.sh` con ruta de destino inexistente (`/carpeta/que/no/existe`), mostrando el mensaje de error, `Codigo de salida: 2` y `date` (`mié 09 dic 2026 13:33:15 UTC`).*
 
 **Significado de la Figura 19:** La validación condicional (`[ ! -d "$DESTINO" ]`) detecta que el directorio indicado no existe, muestra una explicación clara por salida estándar y finaliza con código de salida `2` (distinto de cero) para reportar el fallo.
 
@@ -452,7 +452,7 @@ ls -l ~/zombi.py && which pstree && date
 
 ![Preparación previa: psmisc y zombi.py](capturas-vm/s2-13a-procesos-previa.png)
 
-*Figura 20. Preparación previa en `g03-consola`: verificación del paquete `psmisc` (`/usr/bin/pstree`), creación del script `~/zombi.py` y marca de tiempo con `date` (`mié 09 dic 2026 18:51:08 UTC`).*
+*Figura 20. Preparación previa en `g03-consola`: verificación del paquete `psmisc` (`/usr/bin/pstree`), creación del script `~/zombi.py` y marca de tiempo con `date` (`mié 09 dic 2026 13:51:08 UTC`).*
 
 **Significado de la Figura 20:** El paquete `psmisc` provee la utilidad `pstree` para visualizar jerarquías de procesos en forma de árbol, mientras que `~/zombi.py` bifurca un proceso hijo mediante `os.fork()` que termina de inmediato (`os._exit(0)`) mientras el proceso padre duerme 120 segundos sin recoger su estado de salida, permitiendo observar más adelante un proceso en estado zombi (`Z`).
 
@@ -471,7 +471,7 @@ date
 
 ![ps, top o htop, pstree y pgrep](capturas-vm/s2-13-procesos-consulta.png)
 
-*Figura 21. Inspección de procesos en `g03-consola` mediante `ps`, `top -b -n 1`, `pstree -p`, `pgrep -a`, lectura directa en `/proc/$$/status` y `date` (`mié 09 dic 2026 18:58:32 UTC`).*
+*Figura 21. Inspección de procesos en `g03-consola` mediante `ps`, `top -b -n 1`, `pstree -p`, `pgrep -a`, lectura directa en `/proc/$$/status` y `date` (`mié 09 dic 2026 13:58:32 UTC`).*
 
 **Significado de la Figura 21:**
 * **`ps -u $USER -o pid,ppid,ni,stat,comm`:** Lista los procesos del usuario `g03` mostrando su identificador (`PID`), el identificador de su proceso padre (`PPID`), su valor de prioridad (`NI`), su estado (`STAT`) y el nombre del comando (`COMMAND`).
@@ -497,7 +497,7 @@ date
 
 ![kill, pkill, nice y renice](capturas-vm/s2-14-procesos-control.png)
 
-*Figura 22. Gestión de prioridades con `nice` (`NI=10`) y `renice` (`NI=15`), y terminación de procesos con `kill` y `pkill` en `g03-consola`, junto con `date` (`mié 09 dic 2026 19:00:42 UTC`).*
+*Figura 22. Gestión de prioridades con `nice` (`NI=10`) y `renice` (`NI=15`), y terminación de procesos con `kill` y `pkill` en `g03-consola`, junto con `date` (`mié 09 dic 2026 14:00:42 UTC`).*
 
 **Significado de la Figura 22:**
 * **`nice -n 10 sleep 300 &`:** Inicia un proceso en segundo plano con menor prioridad de planificación (`NI=10`) frente al segundo `sleep 400 &` que arranca con la prioridad estándar (`NI=0`).
@@ -519,7 +519,7 @@ python3 -c "while 1:pass" & P=$!; ps -eo pid,ppid,stat,comm | grep -E "PID|pytho
 
 ![Procesos en estado R, S, T y Z (el zombi es el hijo de zombi.py)](capturas-vm/s2-15-procesos-estados.png)
 
-*Figura 23. Observación simultánea de los estados `R`, `S`, `T` y `Z` en `g03-consola` mediante `ps -eo pid,ppid,stat,comm` junto con `date` (`mié 09 dic 2026 19:30:37 UTC`).*
+*Figura 23. Observación simultánea de los estados `R`, `S`, `T` y `Z` en `g03-consola` mediante `ps -eo pid,ppid,stat,comm` junto con `date` (`mié 09 dic 2026 14:30:37 UTC`).*
 
 **Significado de la Figura 23:**
 * **Estado `S` (*Interruptible Sleep* — PID `1433` `sleep` y PID `1445` `python3`):** Procesos suspendidos a la espera de que expire su temporizador sin consumir ciclos de CPU.
@@ -563,7 +563,7 @@ date
 
 ![docker version y hello-world](capturas-vm/s2-16-docker-hello-world.png)
 
-*Figura 24. Verificación de pertenencia al grupo `docker` (`id -nG`) y ejecución exitosa de `docker run hello-world` sin `sudo` en `g03-consola`, junto con `date` (`mié 09 dic 2026 19:45:42 UTC`).*
+*Figura 24. Verificación de pertenencia al grupo `docker` (`id -nG`) y ejecución exitosa de `docker run hello-world` sin `sudo` en `g03-consola`, junto con `date` (`mié 09 dic 2026 14:45:42 UTC`).*
 
 **Comandos:**
 
@@ -577,7 +577,7 @@ date
 
 ![docker info (Docker Root Dir) y df -h /var/lib/docker](capturas-vm/s2-17-docker-info.png)
 
-*Figura 25. Versión de cliente y servidor (`29.10.1`), contenedores ejecutados sin `sudo` (`docker ps -a`), directorio raíz de datos (`Docker Root Dir: /var/lib/docker`) y espacio disponible en la partición `/var` (`/dev/sda3`) en `g03-consola`, junto con `date` (`mié 09 dic 2026 19:52:19 UTC`).*
+*Figura 25. Versión de cliente y servidor (`29.10.1`), contenedores ejecutados sin `sudo` (`docker ps -a`), directorio raíz de datos (`Docker Root Dir: /var/lib/docker`) y espacio disponible en la partición `/var` (`/dev/sda3`) en `g03-consola`, junto con `date` (`mié 09 dic 2026 14:52:19 UTC`).*
 
 **Por qué el grupo docker equivale a ser administrador:** El demonio de Docker (`dockerd`) se ejecuta con privilegios de `root` y expone su socket Unix de control (`/var/run/docker.sock`) con permisos de lectura y escritura para el grupo `docker`. En consecuencia, cualquier usuario incluido en dicho grupo puede iniciar un contenedor privilegiado montando la raíz del sistema anfitrión (`docker run -v /:/host -it ubuntu`), lo que le permite leer o modificar archivos críticos del sistema operativo (como `/etc/sudoers` o `/etc/shadow`) y escalar a privilegios completos de `root`.
 
