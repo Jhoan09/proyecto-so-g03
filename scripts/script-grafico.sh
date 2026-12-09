@@ -1,6 +1,6 @@
 #!/bin/bash
 # ordenar_descargas.sh
-# Autor: Howward
+# Autor: Howard
 # Descripción: ordena los archivos de una carpeta en subcarpetas
 #              según su extensión (pdf, jpg, txt...).
 # Uso: ./ordenar_descargas.sh [carpeta]

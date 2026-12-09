@@ -211,15 +211,50 @@ Script con un argumento, validaciones, mensajes claros y código de salida disti
 
 - **Código:** [scripts/script-consola.sh](scripts/script-consola.sh)
 
-**Qué hicimos:** El script hace una copia de seguridad de la carpeta /srv/proyecto dentro de la carpeta que se le indique como argumento al ejecutarlo. Primero comprueba que se haya dado ese argumento y que la carpeta de destino exista, y si alguna de las dos cosas falla, muestra un mensaje claro y termina con un código de error distinto de cero (1 o 2). Si todo está bien, copia el contenido con cp -r y, si la copia falla, también avisa y termina con el código 3; si sale bien, informa dónde quedó el respaldo y termina con el código 0, que indica éxito.
+**Qué hicimos:** En `g03-consola` preparamos `scripts/script-consola.sh`, verificamos su sintaxis con `bash -n` y lo ubicamos en `/tmp/script-consola.sh` con permisos `755` para ejecutarlo como el usuario `jhoan` (miembro del grupo `proyecto` con acceso a `/srv/proyecto`). Probamos primero un caso exitoso pasando un directorio de destino existente (`/tmp/respaldos`), verificando que el respaldo se crea y finaliza con código de salida `0`; luego probamos un caso de error pasando una ruta inexistente (`/carpeta/que/no/existe`), comprobando el mensaje de error y el código de salida distinto de cero (`2`).
 
-Comandos: `./script-consola.sh ARGUMENTO` (un caso que funciona), `./script-consola.sh` con un argumento inválido (un caso que falla), `echo $?` y `date`
+**Comandos:**
+```bash
+chmod +x scripts/*.sh
+bash -n scripts/script-consola.sh && echo "sintaxis OK"
+mkdir -p ~/respaldos
+sudo cp ~/proyecto-so-g03/scripts/script-consola.sh /tmp/ && sudo chmod 755 /tmp/script-consola.sh
+```
+
+![Preparación, validación de sintaxis y permisos de script-consola.sh](capturas-vm/s2-10-script-consola-previa.png)
+
+*Figura 16. Terminal de `g03-consola`: asignación de `chmod +x` a los scripts, verificación de sintaxis (`sintaxis OK`) y copia de `script-consola.sh` a `/tmp/` con permisos `755`.*
+
+**Significado de la Figura 16:** Se comprueba que el script no tiene errores de sintaxis antes de ejecutarse y se habilita en `/tmp/` con permisos `755` para que el usuario `jhoan` pueda ejecutarlo sin depender de la carpeta personal de `g03`.
+
+---
+
+**Comandos:**
+```bash
+sudo -u jhoan mkdir -p /tmp/respaldos
+sudo -u jhoan /tmp/script-consola.sh /tmp/respaldos; echo "Codigo de salida: $?"; date
+```
 
 ![Caso que funciona, con su código de salida](capturas-vm/s2-11-script-consola-ok.png)
 
+*Figura 17. Ejecución exitosa de `script-consola.sh` con `jhoan` respaldando `/srv/proyecto` en `/tmp/respaldos/proyecto_20261209_183123`, `Codigo de salida: 0` y `date` (`mié 09 dic 2026 18:31:23 UTC`).*
+
+**Significado de la Figura 17:** Al recibir un argumento válido y un directorio de destino existente con permisos de lectura sobre `/srv/proyecto`, el script completa la copia de seguridad y termina con `exit 0`.
+
+---
+
+**Comandos:**
+```bash
+sudo -u jhoan /tmp/script-consola.sh /carpeta/que/no/existe; echo "Codigo de salida: $?"; date
+```
+
 ![Caso que falla, con su código de salida distinto de cero](capturas-vm/s2-12-script-consola-falla.png)
 
-**Qué significa:** [COMPLETAR]
+*Figura 18. Ejecución fallida de `script-consola.sh` con ruta de destino inexistente (`/carpeta/que/no/existe`), mostrando el mensaje de error, `Codigo de salida: 2` y `date` (`mié 09 dic 2026 18:33:15 UTC`).*
+
+**Significado de la Figura 18:** La validación condicional (`[ ! -d "$DESTINO" ]`) detecta que el directorio indicado no existe, muestra una explicación clara por salida estándar y finaliza con código de salida `2` (distinto de cero) para reportar el fallo.
+
+**Resumen:** El script de consola valida los argumentos y rutas recibidas antes de realizar el respaldo de `/srv/proyecto`, informando claramente el resultado y devolviendo `0` en caso de éxito o un código distinto de cero cuando ocurre un error.
 
 ## 7. Procesos
 
