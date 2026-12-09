@@ -70,15 +70,140 @@ Script en Bash que hace una tarea útil con archivos: una función, un `if`, un 
 
 - **Código:** [scripts/script-grafico.sh](scripts/script-grafico.sh)
 
-**Qué hicimos:** [COMPLETAR: qué tarea hace el script y dónde está el lanzador]
+**Qué hicimos:** En `g03-grafica` preparamos `/home/g03-grafica/scripts/script-grafico.sh` con permisos de ejecución (`chmod +x`), comentarios, la función `mover_archivo`, condicionales `if` y un ciclo `for` para clasificar los archivos de una carpeta en subcarpetas según su extensión. Los archivos sin extensión se mueven a una subcarpeta `otros/`. Creamos una carpeta de prueba (`~/Descargas/prueba_s2`) con archivos de distinto tipo, registramos el lanzador con ícono en `~/.local/share/applications/script-grafico-g03.desktop` y ejecutamos el script desde el menú de aplicaciones de Fedora.
 
-Comandos: `chmod +x`, el archivo `~/.local/share/applications/NOMBRE.desktop` y `date`
+**Código del script:**
 
-![Lanzador con ícono en el menú de aplicaciones o en el escritorio](capturas-vm/s2-09-lanzador.png)
+```bash
+#!/bin/bash
+# script-grafico.sh
+# Clasifica los archivos de una carpeta en subcarpetas según su extensión.
+# Uso: ./script-grafico.sh [carpeta]
+# Si no se indica carpeta, usa ~/Descargas/prueba_s2
 
-![El script ejecutándose desde el ícono](capturas-vm/s2-10-script-grafico.png)
+CARPETA="${1:-$HOME/Descargas/prueba_s2}"
+total=0
 
-**Qué significa:** [COMPLETAR]
+# Función: mueve un archivo a la subcarpeta que corresponde a su extensión
+mover_archivo() {
+    local archivo="$1"
+    local nombre
+    local destino
+    nombre=$(basename "$archivo")
+
+    # Si el nombre tiene punto, la subcarpeta es la extensión; si no, "otros"
+    # (no puede llamarse igual que el archivo, o mkdir falla)
+    if [[ "$nombre" == *.* ]]; then
+        destino="${nombre##*.}"
+        destino="${destino,,}"   # en minúsculas
+    else
+        destino="otros"
+    fi
+
+    mkdir -p "$CARPETA/$destino"       # crea la subcarpeta si no existe
+    mv -n "$archivo" "$CARPETA/$destino/"   # -n: no sobrescribe
+    printf "  %-15s ->  %s/\n" "$nombre" "$destino"
+}
+
+# Validar que la carpeta exista
+if [ ! -d "$CARPETA" ]; then
+    echo "Error: la carpeta $CARPETA no existe."
+    exit 1
+fi
+
+echo "Ordenando: $CARPETA"
+echo "------------------------------------"
+
+# Ciclo: recorre solo los archivos (ignora subcarpetas)
+for archivo in "$CARPETA"/*; do
+    [ -f "$archivo" ] || continue
+    mover_archivo "$archivo"
+    total=$((total + 1))
+done
+
+echo "------------------------------------"
+echo "Listo: $total archivo(s) organizados."
+```
+
+**Elementos requeridos:** función (`mover_archivo`), condicionales (`if` para validar la carpeta y para decidir la subcarpeta), ciclo (`for` sobre los archivos) y comentarios a lo largo del código.
+
+**Comandos:**
+
+```bash
+chmod +x scripts/script-consola.sh scripts/script-grafico.sh
+mkdir -p ~/Descargas/prueba_s2
+echo "hola" > ~/Descargas/prueba_s2/nota.txt
+echo "dato" > ~/Descargas/prueba_s2/imagen.jpg
+touch ~/Descargas/prueba_s2/sin_extension
+ls -la ~/Descargas/prueba_s2
+```
+
+![Permisos de ejecución en scripts y creación de archivos de prueba](capturas-vm/s2-09a-archivos-prueba.png)
+
+*Figura 12. Terminal de `g03-grafica`: asignación de `chmod +x` a los scripts (`script-consola.sh` corresponde al punto anterior) y creación de `~/Descargas/prueba_s2` con los archivos `imagen.jpg`, `nota.txt` y `sin_extension`.*
+
+**Significado de la Figura 12:** Se habilita la ejecución directa del script en Bash y se prepara un entorno controlado con archivos con y sin extensión para validar tanto la rama con punto (`*.*`) como la rama sin extensión del condicional `if`.
+
+---
+
+**Comandos:**
+
+```bash
+cat << 'EOF' > ~/.local/share/applications/script-grafico-g03.desktop
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Ordenar Archivos S2 (g03)
+Comment=Ejecuta script-grafico.sh para ordenar archivos por extensión
+Exec=bash -lc '/home/g03-grafica/scripts/script-grafico.sh "$HOME/Descargas/prueba_s2"; echo "---"; date; read -p "Presiona Enter para cerrar..."'
+Icon=folder-documents
+Terminal=true
+Categories=Utility;
+EOF
+chmod +x ~/.local/share/applications/script-grafico-g03.desktop
+update-desktop-database ~/.local/share/applications 2>/dev/null || true
+date
+```
+
+![Creación del lanzador .desktop con ícono y verificación con date](capturas-vm/s2-09b-creacion-desktop.png)
+
+*Figura 13. Terminal de `g03-grafica`: creación de `~/.local/share/applications/script-grafico-g03.desktop` con ícono `folder-documents`, permisos de ejecución y marca de tiempo con `date` (mié 09 dic 2026 12:50:47 -05).*
+
+**Significado de la Figura 13:** El archivo `.desktop` define los metadatos de la aplicación (`Name`, `Icon`, `Exec` y `Terminal=true`) en el directorio estándar de aplicaciones del usuario para que el entorno gráfico GNOME pueda indexarlo y ejecutarlo.
+
+---
+
+![Lanzador con ícono en el menú de aplicaciones de Fedora](capturas-vm/s2-09-lanzador.png)
+
+*Figura 14. Buscador de aplicaciones de `g03-grafica` mostrando el lanzador con ícono al filtrar por `ordenar archivos`.*
+
+**Significado de la Figura 14:** Confirma que el sistema gráfico reconoció correctamente la entrada `.desktop` y la integró en el menú de aplicaciones con su ícono correspondiente.
+
+---
+
+![Ejecución de script-grafico.sh desde el lanzador gráfico](capturas-vm/s2-10-script-grafico.png)
+
+*Figura 15. Ventana de terminal abierta al hacer clic en el lanzador gráfico, mostrando la clasificación de los 3 archivos (`imagen.jpg -> jpg/`, `nota.txt -> txt/`, `sin_extension -> otros/`) sin errores.*
+
+**Significado de la Figura 15:** Al activar el lanzador desde el menú gráfico, el ciclo `for` recorre los archivos de la carpeta objetivo e invoca la función `mover_archivo`, creando las subcarpetas (`mkdir -p`) y moviendo cada archivo sin sobrescribir (`mv -n`). Los archivos sin extensión se envían a `otros/` para evitar el conflicto de nombre entre el archivo y su carpeta destino.
+
+---
+
+**Comandos:**
+
+```bash
+ls -R ~/Descargas/prueba_s2
+date
+```
+
+![Estructura final de prueba_s2 tras ejecutar el script](capturas-vm/s2-11-resultado-ls.png)
+
+*Figura 16. Terminal de `g03-grafica`: resultado de `ls -R ~/Descargas/prueba_s2` tras ejecutar el lanzador, con las subcarpetas `jpg/`, `otros/` y `txt/` y cada archivo dentro de la suya.*
+
+**Significado de la Figura 16:** Verifica que el script realmente movió los archivos y no solo los listó en pantalla: `imagen.jpg` quedó en `jpg/`, `nota.txt` en `txt/` y `sin_extension` en `otros/`, lo que confirma que la rama del `if` para archivos sin extensión funciona sin errores.
+
+**Resumen:** El script gráfico automatiza la organización de archivos por extensión mediante funciones, condicionales y ciclos en Bash, y puede ejecutarse de forma visual mediante su lanzador `.desktop` con ícono en `g03-grafica`.
+
 
 ## 6. Script de consola
 

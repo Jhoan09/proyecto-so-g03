@@ -1,45 +1,41 @@
 #!/bin/bash
-# script-grafico.sh
-# Autor: Howard López
-# Descripción: organiza los archivos de una carpeta en subcarpetas según su extensión.
-# Uso: ./script-grafico.sh [carpeta]
+# script-consola.sh
+# Autor: Howward
+# Hace una copia de seguridad de /srv/proyecto dentro de la carpeta indicada.
+# Uso: ./script-consola.sh CARPETA_DESTINO
+# Códigos de salida:
+#   0 = respaldo creado correctamente
+#   1 = no se indicó el argumento
+#   2 = la carpeta de destino no existe
+#   3 = falló la copia
 
-CARPETA="${1:-$(xdg-user-dir DOWNLOAD 2>/dev/null || echo "$HOME/Descargas")}"
-TOTAL=0
+ORIGEN="/srv/proyecto"
 
-mover_archivo() {
-    local archivo="$1"
-    local nombre
-    local ext
-
-    nombre=$(basename "$archivo")
-
-    if [[ "$nombre" == *.* && "${nombre##*.}" != "$nombre" ]]; then
-        ext="${nombre##*.}"
-        ext="${ext,,}"
-    else
-        ext="sin_extension"
-    fi
-
-    mkdir -p "$CARPETA/$ext"
-    mv -n "$archivo" "$CARPETA/$ext/"
-    echo "  $nombre -> $ext/"
-}
-
-if [ ! -d "$CARPETA" ]; then
-    echo "Error: la carpeta '$CARPETA' no existe."
+# Validación 1: se debe recibir exactamente un argumento
+if [ $# -ne 1 ]; then
+    echo "Error: falta la carpeta de destino."
+    echo "Uso: $0 CARPETA_DESTINO"
     exit 1
 fi
 
-echo "Ordenando: $CARPETA"
-echo "------------------------------------"
+DESTINO="$1"
 
-for archivo in "$CARPETA"/*; do
-    if [ -f "$archivo" ]; then
-        mover_archivo "$archivo"
-        TOTAL=$((TOTAL + 1))
-    fi
-done
+# Validación 2: la carpeta de destino debe existir
+if [ ! -d "$DESTINO" ]; then
+    echo "Error: la carpeta de destino '$DESTINO' no existe."
+    exit 2
+fi
 
-echo "------------------------------------"
-echo "Listo: $TOTAL archivo(s) organizados."
+# Nombre del respaldo con fecha y hora para no sobrescribir respaldos anteriores
+RESPALDO="$DESTINO/proyecto_$(date +%Y%m%d_%H%M%S)"
+
+echo "Copiando $ORIGEN a $RESPALDO ..."
+
+# Copia recursiva; si falla (permisos, origen inexistente, disco lleno) se avisa
+if cp -r "$ORIGEN" "$RESPALDO"; then
+    echo "Listo: respaldo creado en $RESPALDO"
+    exit 0
+else
+    echo "Error: no se pudo copiar $ORIGEN."
+    exit 3
+fi
