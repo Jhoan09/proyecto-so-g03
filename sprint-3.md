@@ -99,7 +99,7 @@ date
 
 ## 3. Docker Hub
 
-Etiquetamos la imagen como `usuario/nombre:versión`, la publicamos, borramos la copia local y la bajamos de nuevo. Nuestro usuario de Docker Hub es `USUARIO_DOCKERHUB`.
+Etiquetamos la imagen como `usuario/nombre:versión`, la publicamos, borramos la copia local y la bajamos de nuevo. Nuestro usuario de Docker Hub es `grupo03`.
 
 **Comandos:**
 ```bash
