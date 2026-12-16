@@ -114,7 +114,7 @@ date
 El README de la imagen en Docker Hub dice el nombre del grupo (Grupo 03), la distribución base (Fedora 45), las herramientas instaladas (git, curl, nano, gcc y make) y el comando para usarla:
 
 ```bash
-docker run -it USUARIO_DOCKERHUB/g03-fedora:1.0
+docker run -it grupo03/g03-fedora:1.0
 ```
 
 **Enlace público de la imagen:** https://hub.docker.com/r/USUARIO_DOCKERHUB/g03-fedora
