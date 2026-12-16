@@ -167,7 +167,7 @@ spec:
     spec:
       containers:
       - name: g03
-        image: USUARIO_DOCKERHUB/g03-fedora:1.0
+        image: grupo03/g03-fedora:1.0
         # La imagen no tiene un servicio: sleep evita que el contenedor termine
         command: ["sleep", "infinity"]
 ```
