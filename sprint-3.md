@@ -107,7 +107,7 @@ docker login
 docker tag g03-fedora:1.0 grupo03/g03-fedora:1.0
 docker push grupo03/g03-fedora:1.0
 docker rmi grupo03/g03-fedora:1.0
-docker pull USUARIO_DOCKERHUB/g03-fedora:1.0
+docker pull grupo03/g03-fedora:1.0
 date
 ```
 
