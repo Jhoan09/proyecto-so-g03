@@ -117,7 +117,7 @@ El README de la imagen en Docker Hub dice el nombre del grupo (Grupo 03), la dis
 docker run -it grupo03/g03-fedora:1.0
 ```
 
-**Enlace público de la imagen:** https://hub.docker.com/r/USUARIO_DOCKERHUB/g03-fedora
+**Enlace público de la imagen:** https://hub.docker.com/r/grupo03/g03-fedora
 
 ![El push terminado](capturas-vm/s3_06_push.png)
 
