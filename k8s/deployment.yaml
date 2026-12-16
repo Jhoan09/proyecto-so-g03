@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: g03-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: g03
+  template:
+    metadata:
+      labels:
+        app: g03
+    spec:
+      containers:
+      - name: g03
+        image: USUARIO_DOCKERHUB/g03-fedora:1.0
+        command: ["sleep", "infinity"]
