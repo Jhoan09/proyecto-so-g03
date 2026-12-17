@@ -288,7 +288,7 @@ date
 
 Máximo 5 minutos (lo que pase del tiempo no se evalúa), pantalla continua y sin cortes, en YouTube (público o no listado). En el video se muestra el código con `cat codigo_sprint3.txt` y `date`. Cada integrante muestra su parte, dice su nombre y qué hizo en los primeros 10 segundos, y aparece su cara.
 
-<iframe width="560" height="315" src="https://youtu.be/xrRHRqxxxio" title="Sprint 2" frameborder="0" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/watch?v=xrRHRqxxxio" title="Sprint 2" frameborder="0" allowfullscreen></iframe>
 
 **Enlace del video:** [https://youtu.be/xrRHRqxxxio](https://youtu.be/xrRHRqxxxio)
 
