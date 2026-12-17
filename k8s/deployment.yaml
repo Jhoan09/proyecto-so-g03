@@ -13,6 +13,6 @@ spec:
         app: g03
     spec:
       containers:
-      - name: g03
-        image: grupo03/g03-fedora:1.0
-        command: ["sleep", "infinity"]
+        - name: g03
+          image: josecampinoc/g03-fedora:1.0
+          command: ["sleep", "infinity"]
