@@ -278,7 +278,7 @@ cat codigo_sprint3.txt
 date
 ```
 
-![Código guardado en ambas máquinas virtuales](capturas-vm/codigosprint3.png)
+![Código guardado en ambas máquinas virtuales](capturas-vm/codigoSprint3.png)
 
 *Figura 14. Código `YD03-KAKL` guardado en ambas máquinas virtuales.*
 
