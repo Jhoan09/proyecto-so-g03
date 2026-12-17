@@ -48,15 +48,13 @@ Comparamos el instalador de la VM gráfica (Fedora Workstation 45) con el de la 
 
 ## Conclusiones
 
-**Jhoan Sebastian Mina Zuñiga.** Mi parte fue coordinar el grupo y mantener el repositorio y el sitio. Aprendí que un proyecto con varias personas necesita orden: ramas, commits claros y un plan de trabajo que todos conozcan. También entendí cómo se conectan las piezas, desde la VM hasta el contenedor y el despliegue en Kubernetes. Lo más difícil fue juntar el trabajo de los tres en un solo sitio sin que se pisara. Me llevo más seguridad con Git, GitHub Pages y la documentación técnica.
+Con el proyecto aprendimos a montar todo el recorrido completo: instalamos dos máquinas virtuales, les configuramos la red, los usuarios, el SSH y el firewall, armamos una imagen con Docker, la subimos a Docker Hub y la corrimos en Kubernetes con Minikube. Lo que más nos marcó fue que algo que se decide al principio se siente al final. Como dejamos /home de solo 1 GB, Minikube no cabía y tocó moverlo a /var. También nos quedó claro que en Kubernetes uno no vuelve a levantar el pod a mano: si se borra, el Deployment lo crea otra vez.
 
-**José David Campiño Cadena.** Me encargué de las máquinas virtuales, la red, la seguridad y los usuarios, y en el Sprint 3 de Docker y Kubernetes. Aprendí que una buena decisión al instalar, como el tamaño de las particiones, afecta todo lo que viene después: con `/home` de solo 1 GB tuvimos que mover Minikube a `/var` para que cupiera. También aprendí a leer los errores con calma y a resolverlos paso a paso. Me llevo la idea de que un contenedor y un pod no se arreglan a mano: Kubernetes los recrea solo.
-
-**Howard Esteban López Palacios.** Trabajé en los scripts, el Dockerfile, el sitio web y los videos. Aprendí a construir una imagen desde cero con una distribución base, a instalar herramientas con `dnf` y a crear un usuario sin permisos de administrador para no correr todo como root. También vi por qué conviene escribir cada paso con su comando y su captura: así es más fácil repetirlo y explicarlo. Lo más complicado fue coordinar los videos para que cada uno mostrara su parte.
+Además de lo técnico, nos sirvió aprender a trabajar los tres sobre el mismo repositorio y a dejar cada paso con su comando, su captura y su explicación. Hubo errores de espacio en disco y la máquina se congelaba por la CPU y la RAM en VirtualBox, y la mayoría se arreglaron leyendo bien el mensaje y probando con calma. Al final nos sentimos más cómodos con Linux, Git, Docker y Kubernetes, y entendimos que documentar mientras se hace ahorra mucho tiempo después.
 
 ## Uso de inteligencia artificial
 
-Usamos Claude para apoyarnos en la construccion del sitio y para [entender errores / aprender comandos]. No usamos IA para producir las capturas, los videos ni las explicaciones, que escribimos nosotros.
+Usamos Claude y Gemini para apoyarnos en la construcción del sitio y para entender errores o aprender comandos tanto en las maquinas como en el git hub, no usamos IA para producir las capturas, los videos ni las explicaciones, que escribimos nosotros.
 
 ## Repositorio
 
