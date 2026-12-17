@@ -297,5 +297,5 @@ Máximo 5 minutos (lo que pase del tiempo no se evalúa), pantalla continua y si
 | Integrante | Qué hizo | Commits |
 | :--- | :--- | :---: |
 | **David Campiño** | Ejecutó y validó el ciclo completo de Docker en `g03-consola` (`build`, `run`, `ps`, `exec`, `logs`, `stop`, `inspect`, `rm`), publicó y verificó la imagen pública `josecampinoc/g03-fedora:1.0` en Docker Hub (`push`, `rmi`, `pull` y README), resolvió los fallos de espacio en `/home` (`MINIKUBE_HOME=/var/minikube`) y congelamientos de CPU/RAM en VirtualBox, corrigió la indentación e imagen en `k8s/deployment.yaml`, desplegó Minikube/Kubernetes, verificó `kubectl exec`, escaló a 3 réplicas y comprobó la auto-recuperación. También tomó, organizó y subió todas las capturas de evidencia y actualizó `sprint-3.md`. | **5** |
-| **Jhoan Mina** | *(completar)* | *(n)* |
+| **Jhoan Mina** | Me encargue de organizar y estructurar la pagina como un estilo guía y proceso de elaboración para este sprint 3, complete la portada con el cuadro comparativo del instalador, las conclusiones y la declaración de uso de inteligencia artificial y las conclusiones junto con la coordinación para hacer el video y subirlo a YouTube | *(n)* |
 | **Howard López** | Creó la estructura inicial de `docker/Dockerfile` y `k8s/deployment.yaml` y preparó el repositorio base del Sprint 3. | *(n)* |
